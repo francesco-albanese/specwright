@@ -47,3 +47,7 @@ docs/discovery/
 *.db
 .beads-credential-key
 .beads/*.jsonl
+
+# Beads / Dolt files (added by bd init)
+.beads/proxieddb/
+*.gate.lock*
