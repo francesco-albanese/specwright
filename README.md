@@ -52,6 +52,12 @@ and ignored by Codex.
 Codex plugin metadata lives in `.codex-plugin/plugin.json`, with skills loaded
 from `./skills/`. The repo marketplace entry is in `.agents/plugins/marketplace.json`.
 
+## Releases
+
+See the [changelog](./CHANGELOG.md) for changes. Release Please uses Conventional
+Commits on `main` to open a release pull request. Merge that pull request to
+update the plugin versions and publish a GitHub release.
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
