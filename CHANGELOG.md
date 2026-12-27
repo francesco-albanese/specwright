@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1](https://github.com/francesco-albanese/specwright/compare/v0.1.0...v0.1.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **codex:** load marketplace skills and automate releases ([6d8d3b2](https://github.com/francesco-albanese/specwright/commit/6d8d3b28eb01495d653faf2b735f35a704fd4f64))
+* **codex:** load skills from the Git marketplace ([5bf8e0e](https://github.com/francesco-albanese/specwright/commit/5bf8e0ea30ca791886010244b816472f2dcac9b8))
+
 ## 2026-12-27
 
 - Grouped related requirements questions and limited searches for prior specs to relevant matches. [#14](https://github.com/francesco-albanese/specwright/pull/14)
