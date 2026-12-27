@@ -9,8 +9,6 @@ argument-hint: "[beads-id]"
 
 # Review spec
 
-When a named tool is unavailable, use the closest native capability: read/search files directly, ask the user in chat, or edit files with the runtime's normal file-editing tools.
-
 The goal is to review the spec located at
 `/docs/specs/{spec-name}/spec.md`
 to identify drift from the original requirements, ambiguity, test gaps etc.

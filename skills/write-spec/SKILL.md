@@ -4,16 +4,16 @@ description: Turns the current conversation context, such as requirements.md fil
 disable-model-invocation: true
 context: fork
 allowed-tools: Agent(Explore), Bash, Read, Grep, Write, Edit, Glob, TodoWrite
+argument-hint: "[beads-id]"
 ---
 
 # Write spec
 
-When a named tool is unavailable, use the closest native capability: read/search files directly, ask the user in chat, or edit files with the runtime's normal file-editing tools.
-
 ## Hard stop
 
 When the user asks to write a spec, check first if the required information is contained in your context
-window. Check the previous conversation history, also check for `/docs/**/requirements.md`, or `/docs/adr`.
+window. Check the previous conversation history, `/docs/specs/{spec-name}/requirements.md`, and relevant
+ADRs in `/docs/adr/`. If the spec name is not known, ask the user for it.
 If the context is not sufficient, ask the user to provide more information and suggest
 `/specwright:gather-requirements` in Claude Code or `$specwright:gather-requirements` in Codex to refine
 the requirements first.
@@ -35,9 +35,7 @@ user stories using Given/When/Then with acceptance criteria, system behaviour, f
 requirements, edge cases and error handling and testing strategy.
 
 The spec should aim to be **extremely** readable, a good spec is a spec that humans find easy to read,
-split in sections, information is clearly organised and well presented, with a clear narrative and flow.
-The spec should be structured in a way that makes it easy to review and understand for both humans and AI
-agents, with clear sections, headings, bullet points, tables, diagrams etc.
+split in sections, information is clearly organised and well presented, with a clear narrative and flow, following ASD-STE100 Simplified Technical English.
 
 Use the project's domain glossary vocabulary and ubiquitous language contained in `CONTEXT.md` throughout
 the spec, and respect any ADRs in the area you are touching.
@@ -48,11 +46,14 @@ Spec files live in `/docs/specs/{spec-name}` folder
 
 Each spec should have the following file structure:
 
-- **contracts.md** - [contract.md format](./CONTRACTS_FORMAT.md)
-- **data-model.md** - [data-model.md format](./DATA_MODEL_FORMAT.md)
+- **contracts.md** (optional) - [contract.md format](./CONTRACTS_FORMAT.md)
+- **data-model.md** (optional) - [data-model.md format](./DATA_MODEL_FORMAT.md)
 - **user-stories.md** - [user-stories.md format](./USER_STORIES_FORMAT.md)
 - **acceptance-criteria.md** - [acceptance-criteria.md format](./ACCEPTANCE_CRITERIA_FORMAT.md)
 - **spec.md** - [spec.md format](./SPEC_FORMAT.md)
+
+The files should be maximum 100 lines long, After writing the spec, run `/scripts/validate_line_limit.py` that enforces it. If it fails, fix the reported files and rerun
+it before proceeding.
 
 ## Next steps
 

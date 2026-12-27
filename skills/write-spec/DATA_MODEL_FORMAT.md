@@ -1,5 +1,7 @@
 # Data Model: {{SPEC_NAME}}
 
+This file is optional. Populate it only when the feature specifically requires a data model.
+
 ## Entities
 
 <!-- One section per entity/struct/table -->
