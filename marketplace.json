@@ -9,7 +9,7 @@
       "name": "specwright",
       "source": {
         "source": "local",
-        "path": "./plugins/specwright"
+        "path": "./"
       },
       "policy": {
         "installation": "AVAILABLE",
