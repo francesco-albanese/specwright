@@ -10,7 +10,7 @@
       "name": "specwright",
       "source": "./",
       "description": "Spec-driven development as a few sharp skills, not a framework.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "homepage": "https://github.com/francesco-albanese/specwright",
       "license": "MIT",
       "keywords": [
