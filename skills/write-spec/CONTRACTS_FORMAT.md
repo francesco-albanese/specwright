@@ -1,8 +1,10 @@
 # Contracts {SPEC NAME}
 
+This file is optional. Populate it only when the feature specifically requires contracts.
+
 ## Behavioural contracts
 
-BC-001: [Contract Name]
+{beads-epic-id}-BC-001: [Contract Name]
 
 Preconditions:
 Postconditions:
@@ -12,7 +14,7 @@ Spec reference: spec.md#[section]
 
 ## Interface Contracts
 
-IC-001: [Function/Endpoint Name]
+{beads-epic-id}-IC-001: [Function/Endpoint Name]
 
 Signature:
 Input:

@@ -1,7 +1,7 @@
 ---
 name: gather-requirements
 description: Refinement session for tasks with missing or vague context that needs refining and hardening. Use when user asks to gather requirements. Triggers on "gather requirements", "let's refine the ticket", "build requirements.md", "define the what and the why".
-context: fork
+disable-model-invocation: true
 allowed-tools: Agent(Explore), Bash, Read, Grep, Write, Edit, Glob, AskUserQuestion, TodoWrite
 ---
 
@@ -9,16 +9,12 @@ allowed-tools: Agent(Explore), Bash, Read, Grep, Write, Edit, Glob, AskUserQuest
 
 Assist the user in gathering all the necessary requirements for a task.
 
-When a named tool is unavailable, use the closest native capability: read/search files directly, ask the user in chat, or use an available exploration subagent.
-
 ## Explore the codebase
 
-Start by exploring the codebase. Use an available exploration subagent when the
-runtime provides one; otherwise search and read files directly to find related
-files, documentation, ADRs, or previous implementations of similar features.
-Documentation might be found in `/docs` folder, `README.md` files, `CLAUDE.md` files or `CONTEXT.md`
-files. If no `CONTEXT.md` exists, create one when the first term is resolved. If no `docs/adr/` exists,
-create it when the first ADR is needed.
+Start by exploring the codebase using a subagent.
+Documentation might be found in `/docs` folder, `README.md` files, `AGENTS.md` files or `CONTEXT.md`
+files. If no `CONTEXT.md` exists, create one when the first term is resolved.
+If existing specs are present in `/docs` they might not be relevant to the current feature being discussed, run a grep (and limit to max 5 files) for similar keywords first and if they match then read only the relevant documents that contain the result of that specific grep, otherwise skip and do not read.
 
 ## Ask clarifying questions
 
@@ -28,12 +24,11 @@ the plan until you reach a shared understanding. Walk down each branch of the
 design tree, resolving dependencies between decisions one-by-one. For each
 question, provide your recommended answer.
 
-Ask the questions one at a time, waiting for feedback on each question before continuing.
+Asking questions one by one might confuse the user, group the questions in relevant batches, making sure to respect dependencies between questions where appropriate. The goal is to clarify intent, no nitpicking.
 
 ## During the session
 
-Consult the `CONTEXT.md` file when the user mentions a specific term, so you are on the same page with
-the user about its meaning.
+Consult the `CONTEXT.md` file when the user mentions a specific term, so you are on the same page with the user about its meaning.
 
 When the user uses a term that conflicts with the existing language in `CONTEXT.md`, call it out
 immediately. Example: "Your glossary defines 'concept' as X, but you seem to mean Y - which is it?"

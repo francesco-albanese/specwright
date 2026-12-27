@@ -11,14 +11,13 @@ argument-hint: "[beads-id]"
 Review the code produced in the previous phase against spec fidelity, code quality and test quality,
 security flaws and spec gaps/context drifts.
 
-When a named tool is unavailable, use the closest native capability: read/search files directly, ask the user in chat, or edit files with the runtime's normal file-editing tools.
-
 If the relevant spec and context is not already in your context window ask the user to provide a merge
 request link or a beads id.
 
 If the user provides a beads id as an argument, fetch the task from beads and read its full body to
 gather context.
 
+Avoid reading specs not relevant to the review, the spec is linked in the beads id.
 ## Process
 
 1. Use `gh` cli to pull the pull request relevant to the spec
@@ -35,6 +34,9 @@ gather context.
 - [ ] all edge cases covered
 - [ ] functional and non functional requirements satisfied
 - [ ] all contracts implemented
+- [ ] no comments written in code
+- [ ] run the app yourself and verify the original intent through the behaviour
+- [ ] NEVER REPORT AN ISSUE WITHOUT AN EVIDENCE AND A CLEAR WAY TO REPRODUCE IT
 
 ## Verdict
 

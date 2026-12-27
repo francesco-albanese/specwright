@@ -10,8 +10,6 @@ argument-hint: "[beads-id]"
 
 Break a plan into independently-grabbable issues using vertical slices.
 
-When a named tool is unavailable, use the closest native capability: read/search files directly, ask the user in chat, or edit files with the runtime's normal file-editing tools.
-
 ## Process
 
 ### 1. Gather context
@@ -30,32 +28,14 @@ Each slice is independently testable and deployable and delivers a narrow but CO
 layer (schema, API, UI, tests). A complete slice is demoable or verifiable on its own. ALWAYS prefer many
 thin slices over few thick ones.
 
-### 3. Quiz the user
+### 3. Write to beads
 
-Present the proposed breakdown as a numbered list. For each slice show:
-
-- **Title**: short descriptive name
-- **Description**: short description of what the slice covers
-- **Dependencies**: which other slices (if any) must be completed first
-- **Acceptance criteria**: which user stories this addresses
-
-Ask the user:
-
-- Does the granularity feel right? (too coarse / too fine)
-- Are the dependency relationships correct?
-- Should any slices be merged or split further?
-
-### 4. Write to beads
-
-For each approved slice, create a beads task using the template below. Publish tasks in dependency order
-(blockers first) so you can reference real task identifiers in in the "Dependencies" field.
+For each approved slice, create a beads task using the template below. Use Beads parent-child relationships
+to associate tasks with their parent; do not describe parent relationships in task comments or prose.
+Publish tasks in dependency order (blockers first) so you can reference real task identifiers in the
+"Dependencies" field.
 
 <issue-template>
-
-# Parent
-
-A reference to the parent issue on the issue tracker (if the source was an existing issue, otherwise omit
-this section).
 
 ## What to build
 
@@ -64,12 +44,15 @@ implementation.
 
 Avoid specific file paths or code snippets because they go stale fast. Trim to the decision-rich parts,
 not a working demo, just the important bits.
+Max 2 sentences
 
 ## Acceptance criteria
 
 - [ ] Criterion 1
 - [ ] Criterion 2
 - [ ] Criterion 3
+
+These should be taken from `acceptance-criteria.md`, not regenerated.
 
 ## Dependencies
 
