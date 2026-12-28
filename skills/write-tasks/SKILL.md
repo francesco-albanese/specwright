@@ -52,8 +52,7 @@ Max 2 sentences
 - [ ] Criterion 2
 - [ ] Criterion 3
 
-Copy the full spec-prefixed IDs and criteria from `acceptance-criteria.md`; do not regenerate or
-shorten them. Run `scope_acceptance_ids.py` from the write-spec skill first and stop if it fails.
+These should be taken from `acceptance-criteria.md`, not regenerated.
 
 ## Dependencies
 

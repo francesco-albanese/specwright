@@ -20,8 +20,7 @@ the requirements first.
 
 ## Issue tracker
 
-The issue tracker is beads. Create a beads epic and record its ID in `spec.md`. The epic ID is a link,
-not the spec identifier. Spec IDs must work before an epic exists.
+The issue tracker is beads. Create a beads epic and record its ID in `spec.md`.
 
 ## How to write the spec
 
@@ -42,9 +41,7 @@ the spec, and respect any ADRs in the area you are touching.
 
 ## Organization of spec files
 
-Spec files live in `/docs/specs/{spec-name}`. Prefix each acceptance criterion ID with the exact
-`{spec-name}`, for example `reporecall-v1-AC-01`. Use a unique lowercase kebab-case spec name.
-Keep the spec name and assigned IDs stable, and do not reuse IDs.
+Spec files live in `/docs/specs/{spec-name}`.
 
 Each spec should have the following file structure:
 
@@ -54,9 +51,7 @@ Each spec should have the following file structure:
 - **acceptance-criteria.md** - [acceptance-criteria.md format](./ACCEPTANCE_CRITERIA_FORMAT.md)
 - **spec.md** - [spec.md format](./SPEC_FORMAT.md)
 
-The files should be maximum 100 lines long, After writing the spec, run `<skill-directory>/scripts/validate_line_limit.py` that enforces it and `python3 <skill-directory>/scripts/scope_acceptance_ids.py /docs/specs/{spec-name}`
-to validate acceptance IDs. These scripts only check files. If either fails, fix the reported files
-and rerun it before proceeding.
+The files should be maximum 100 lines long, After writing the spec, run `<skill-directory>/scripts/validate_line_limit.py` and `<skill-directory>/scripts/scope_acceptance_ids.py /docs/specs/{spec-name}`. If either fails, fix and rerun.
 
 ## Next steps
 
