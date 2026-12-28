@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prefix acceptance criterion IDs with the spec directory name."""
+"""Validate spec-scoped acceptance criterion IDs without changing files."""
 
 import argparse
 import re
@@ -7,45 +7,70 @@ import sys
 from pathlib import Path
 
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
-BARE_ID = re.compile(r"(?<![A-Za-z0-9-])AC-[0-9]+(?![A-Za-z0-9-])")
-ROW = re.compile(r"^\s*\|\s*([A-Z0-9-]+-AC-[0-9]+)\s*\|")
-LIST = re.compile(r"^\s*(?:[-*+]\s+|[0-9]+[.)]\s+)(?:\[[ xX]\]\s*)?([A-Z0-9-]+-AC-[0-9]+)\b")
+ID = re.compile(r"(?<![A-Za-z0-9-])(?:[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*-)?AC-[0-9]+(?![A-Za-z0-9-])")
+DEFINITION = re.compile(r"^\s*(?:\|\s*|#{1,6}\s+|[-*+]\s+|[0-9]+[.)]\s+)?(?:\[[ xX]\]\s*)?([A-Za-z0-9-]*AC-[0-9]+)(?=\s|\||:|$)")
+GIVEN = re.compile(r"^\s*GIVEN\b", re.IGNORECASE)
+THEN = re.compile(r"^\s*THEN\b", re.IGNORECASE)
+
+
+def validate(root: Path) -> list[str]:
+    if not root.is_dir() or not SLUG.fullmatch(root.name):
+        return ["spec directory must exist and use a lowercase kebab-case name"]
+    criteria = root / "acceptance-criteria.md"
+    if not criteria.is_file():
+        return ["acceptance-criteria.md is required"]
+    prefix = root.name + "-AC-"
+    files = sorted(path for path in root.iterdir() if path.is_file() and path.suffix == ".md")
+    errors = []
+    seen = set()
+    active = False
+    in_criteria_table = False
+    try:
+        for path in files:
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                for match in ID.finditer(line):
+                    if match.group().startswith("AC-"):
+                        errors.append(f"{path.name}:{number}: unprefixed ID {match.group()}")
+                if path != criteria:
+                    continue
+                cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+                if line.lstrip().startswith("|") and cells[0].lower() == "id":
+                    in_criteria_table = True
+                    continue
+                if in_criteria_table and not line.lstrip().startswith("|"):
+                    in_criteria_table = False
+                if in_criteria_table and not re.fullmatch(r":?-+:?", cells[0]):
+                    if not re.fullmatch(re.escape(prefix) + r"[0-9]+", cells[0]):
+                        errors.append(f"{path.name}:{number}: table row needs a {prefix}<number> ID")
+                match = DEFINITION.match(line)
+                if match:
+                    identifier = match.group(1)
+                    if not identifier.startswith(prefix):
+                        errors.append(f"{path.name}:{number}: expected {prefix}<number>, got {identifier}")
+                    if identifier in seen:
+                        errors.append(f"{path.name}:{number}: duplicate ID {identifier}")
+                    seen.add(identifier)
+                    active = True
+                elif GIVEN.match(line) and not active:
+                    errors.append(f"{path.name}:{number}: GIVEN has no criterion ID")
+                if THEN.match(line):
+                    active = False
+        if not seen:
+            errors.append("acceptance-criteria.md: no acceptance criterion IDs found")
+    except (OSError, UnicodeError) as error:
+        errors.append(str(error))
+    return errors
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("spec_dir", type=Path)
-    args = parser.parse_args()
-    root = args.spec_dir
-    if not root.is_dir() or not SLUG.fullmatch(root.name):
-        print("Error: spec directory must exist and use a lowercase kebab-case name", file=sys.stderr)
+    errors = validate(parser.parse_args().spec_dir)
+    if errors:
+        for error in errors:
+            print(f"Error: {error}", file=sys.stderr)
         return 1
-    criteria = root / "acceptance-criteria.md"
-    if not criteria.is_file():
-        print("Error: acceptance-criteria.md is required", file=sys.stderr)
-        return 1
-    prefix = root.name.upper() + "-"
-    try:
-        files = sorted(path for path in root.iterdir() if path.is_file() and path.suffix == ".md")
-        contents = {path: path.read_text(encoding="utf-8") for path in files}
-        updated = {path: BARE_ID.sub(lambda match: prefix + match.group(), text)
-                   for path, text in contents.items()}
-        ids = []
-        for line in updated[criteria].splitlines():
-            match = ROW.match(line) or LIST.match(line)
-            if match:
-                ids.append(match.group(1))
-        if not ids or any(not identifier.startswith(prefix + "AC-") for identifier in ids):
-            raise ValueError("criteria must use the current spec prefix and table rows or list items")
-        if len(ids) != len(set(ids)):
-            raise ValueError("duplicate acceptance criterion IDs")
-        for path, text in updated.items():
-            if text != contents[path]:
-                path.write_text(text, encoding="utf-8")
-    except (OSError, UnicodeError, ValueError) as error:
-        print(f"Error: {error}", file=sys.stderr)
-        return 1
-    print(f"Acceptance IDs use {prefix}AC- in {len(files)} Markdown file(s).")
+    print("Acceptance criterion ID validation passed.")
     return 0
 
 
