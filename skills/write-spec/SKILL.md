@@ -20,8 +20,7 @@ the requirements first.
 
 ## Issue tracker
 
-The issue tracker is beads. Create beads epic and return bead id in `spec.md` so that the spec can be
-easily linked to this epic.
+The issue tracker is beads. Create a beads epic and record its ID in `spec.md`.
 
 ## How to write the spec
 
@@ -42,7 +41,7 @@ the spec, and respect any ADRs in the area you are touching.
 
 ## Organization of spec files
 
-Spec files live in `/docs/specs/{spec-name}` folder
+Spec files live in `/docs/specs/{spec-name}`.
 
 Each spec should have the following file structure:
 
@@ -52,8 +51,7 @@ Each spec should have the following file structure:
 - **acceptance-criteria.md** - [acceptance-criteria.md format](./ACCEPTANCE_CRITERIA_FORMAT.md)
 - **spec.md** - [spec.md format](./SPEC_FORMAT.md)
 
-The files should be maximum 100 lines long, After writing the spec, run `/scripts/validate_line_limit.py` that enforces it. If it fails, fix the reported files and rerun
-it before proceeding.
+The files should be maximum 100 lines long, After writing the spec, run `<skill-directory>/scripts/validate_line_limit.py` and `<skill-directory>/scripts/scope_acceptance_ids.py /docs/specs/{spec-name}`. If either fails, fix and rerun.
 
 ## Next steps
 
